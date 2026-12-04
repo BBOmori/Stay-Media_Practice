@@ -1,0 +1,131 @@
+:root {
+    --brand: #2457a7;
+    --brand-dark: #193d78;
+    --ink: #17243a;
+    --muted: #64748b;
+    --surface: #ffffff;
+    --canvas: #f3f6fb;
+}
+
+body {
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.auth-page,
+.profile-page {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 85% 5%, rgba(86, 145, 226, 0.16), transparent 36rem),
+        var(--canvas);
+}
+
+.auth-shell {
+    max-width: 860px;
+}
+
+.brand-mark {
+    color: var(--brand);
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+}
+
+.auth-card {
+    max-width: 680px;
+    border-radius: 1.25rem;
+    background: var(--surface);
+}
+
+.form-control,
+.form-select {
+    border-color: #d7dfeb;
+    border-radius: 0.7rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #80a9e3;
+    box-shadow: 0 0 0 0.25rem rgba(36, 87, 167, 0.13);
+}
+
+.btn-brand {
+    border-color: var(--brand);
+    background-color: var(--brand);
+    color: #fff;
+}
+
+.btn-brand:hover,
+.btn-brand:focus {
+    border-color: var(--brand-dark);
+    background-color: var(--brand-dark);
+    color: #fff;
+}
+
+.link-brand {
+    color: var(--brand);
+}
+
+.link-brand:hover {
+    color: var(--brand-dark);
+}
+
+.eyebrow {
+    color: var(--brand);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+}
+
+.profile-card {
+    max-width: 760px;
+    border-radius: 1.25rem;
+    background: var(--surface);
+}
+
+.profile-card-accent {
+    height: 0.45rem;
+    background: linear-gradient(90deg, var(--brand), #66a5e8);
+}
+
+.profile-avatar {
+    display: grid;
+    width: 4.25rem;
+    height: 4.25rem;
+    flex: 0 0 4.25rem;
+    place-items: center;
+    border-radius: 50%;
+    background: #e8f0fc;
+    color: var(--brand);
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+.badge-level {
+    background: #e8f0fc;
+    color: var(--brand-dark);
+}
+
+.profile-detail {
+    height: 100%;
+    padding: 1rem 1.1rem;
+    border: 1px solid #e5eaf2;
+    border-radius: 0.8rem;
+    background: #fbfcfe;
+}
+
+.detail-label {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.detail-value {
+    overflow-wrap: anywhere;
+    color: var(--ink);
+    font-weight: 600;
+}
