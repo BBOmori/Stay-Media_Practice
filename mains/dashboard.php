@@ -9,6 +9,10 @@ $name = htmlspecialchars($data['intern_name'], ENT_QUOTES, 'UTF-8');
 $email = htmlspecialchars($data['email'], ENT_QUOTES, 'UTF-8');
 $department = htmlspecialchars($data['department'], ENT_QUOTES, 'UTF-8');
 $experienceLevel = htmlspecialchars(ucfirst($data['experience_level']), ENT_QUOTES, 'UTF-8');
+$photoFilename = isset($data['photo']) ? basename($data['photo']) : '';
+$photoPath = __DIR__ . '/../uploads/' . $photoFilename;
+$hasProfilePhoto = $photoFilename !== '' && is_file($photoPath);
+$initial = htmlspecialchars(strtoupper(substr((string) $data['intern_name'], 0, 1)), ENT_QUOTES, 'UTF-8');
 ?>
 
 <!DOCTYPE html>
@@ -37,7 +41,11 @@ $experienceLevel = htmlspecialchars(ucfirst($data['experience_level']), ENT_QUOT
             <div class="profile-card-accent"></div>
             <div class="card-body p-4 p-md-5">
                 <div class="d-flex flex-column flex-sm-row align-items-sm-center gap-3 mb-4">
-                    <div class="profile-avatar" aria-hidden="true"><?php echo htmlspecialchars(strtoupper(substr($name, 0, 1)), ENT_QUOTES, 'UTF-8'); ?></div>
+                    <?php if ($hasProfilePhoto): ?>
+                        <img class="profile-avatar" src="../uploads/<?php echo rawurlencode($photoFilename); ?>" alt="<?php echo $name; ?> profile photo">
+                    <?php else: ?>
+                        <div class="profile-avatar" aria-hidden="true"><?php echo $initial; ?></div>
+                    <?php endif; ?>
                     <div>
                         <span class="badge rounded-pill badge-level"><?php echo $experienceLevel; ?></span>
                         <h2 class="h3 fw-bold mt-2 mb-0"><?php echo $name; ?></h2>

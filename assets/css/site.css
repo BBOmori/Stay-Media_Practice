@@ -99,6 +99,7 @@ body {
     color: var(--brand);
     font-size: 1.6rem;
     font-weight: 700;
+    object-fit: cover;
 }
 
 .badge-level {
