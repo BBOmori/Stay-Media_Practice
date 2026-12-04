@@ -1,0 +1,70 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.3
+-- https://www.phpmyadmin.net/
+--
+-- Host: 127.0.0.1
+-- Generation Time: Dec 04, 2026 at 07:13 PM
+-- Server version: 10.11.19-MariaDB
+-- PHP Version: 8.5.13
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Database: `staymedia_practice`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `interns`
+--
+
+CREATE TABLE `interns` (
+  `intern_id` int(11) NOT NULL,
+  `intern_name` varchar(250) NOT NULL,
+  `email` varchar(250) NOT NULL,
+  `department` varchar(50) NOT NULL,
+  `experience_level` enum('rookie','intermediate') NOT NULL,
+  `phone_number` int(11) NOT NULL,
+  `photo` varchar(250) NOT NULL,
+  `password` varchar(254) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `interns`
+--
+
+INSERT INTO `interns` (`intern_id`, `intern_name`, `email`, `department`, `experience_level`, `phone_number`, `photo`, `password`) VALUES
+(),
+--
+-- Indexes for dumped tables
+--
+
+--
+-- Indexes for table `interns`
+--
+ALTER TABLE `interns`
+  ADD PRIMARY KEY (`intern_id`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `interns`
+--
+ALTER TABLE `interns`
+  MODIFY `intern_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
